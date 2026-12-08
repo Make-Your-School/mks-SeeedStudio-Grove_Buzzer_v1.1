@@ -1,3 +1,6 @@
+// Beispiel um mit dem Summer eine Melodie zu spielen.
+// für eine Anleitung schaue in die readme.md Datei.
+
 /*
  Buzzer
  Das ist ein Beispiel damit der Summer Melodien spielen kann.
