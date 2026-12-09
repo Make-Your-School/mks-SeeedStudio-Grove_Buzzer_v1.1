@@ -5,12 +5,19 @@
 // Quelle:
 // https://www.seeedstudio.com/wiki/index.php?title=GROVE_-_Starter_Kit_v1.1b#Grove_-_Buzzer
 
-// Pin, an dem der Summer angeschlossen ist
+// Pin, an dem der Summer angeschlossen ist. muss ein PWM Pin sein (~)
 const int summerPin = 6;
-// die Noten der Melodie. ein Leerzeichen ist eine Pause
-const char noten[] = "ccggaagffeeddc ";
+// die Noten der Melodie: Alle meine Entchen. ein Leerzeichen ist eine Pause
+const char noten[] = "cdefgg" "aaaag" "aaaag" "ffffee" "ddddc" " ";
 // die Länge jeder Note in Schlägen
-const int laengen[] = {1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 4};
+const int laengen[] = {
+    1, 1, 1, 1, 2, 2,
+    1, 1, 1, 1, 4,
+    1, 1, 1, 1, 4,
+    1, 1, 1, 1, 2, 2,
+    1, 1, 1, 1, 4,
+    2
+};
 // Dauer eines Schlags in Millisekunden. kleiner = schneller
 const int schlagDauer = 300;
 
@@ -27,7 +34,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Summer_Melodie.ino");
+    Serial.println("Summer-Melodie.ino");
 
     // der Summer ist ein Ausgang
     pinMode(summerPin, OUTPUT);
@@ -36,6 +43,7 @@ void setup() {
 void loop() {
     for (int i = 0; i < anzahlNoten; i++) {
         if (noten[i] == ' ') {
+            // Pause: der Summer bleibt still
             delay(laengen[i] * schlagDauer);
         } else {
             spieleNote(noten[i], laengen[i] * schlagDauer);
@@ -45,26 +53,18 @@ void loop() {
     }
 }
 
-// erzeuge einen Ton: schalte den Summer sehr schnell an und aus
-void spieleTon(int halbeSchwingung, int dauer) {
-    for (long zeit = 0; zeit < dauer * 1000L; zeit += halbeSchwingung * 2) {
-        digitalWrite(summerPin, HIGH);
-        // warte in Mikrosekunden
-        delayMicroseconds(halbeSchwingung);
-        digitalWrite(summerPin, LOW);
-        delayMicroseconds(halbeSchwingung);
-    }
-}
-
-// spiele den Ton, der zum Namen der Note gehört
+// spiele die Note: tone() schickt ein PWM Signal mit dieser Frequenz an den Summer.
+// die Frequenz bestimmt die Tonhöhe. die Lautstärke bleibt immer gleich.
 void spieleNote(char note, int dauer) {
     const char namen[] = {'c', 'd', 'e', 'f', 'g', 'a', 'b', 'C'};
-    // halbe Schwingungsdauer jeder Note in Mikrosekunden
-    const int toene[] = {1915, 1700, 1519, 1432, 1275, 1136, 1014, 956};
+    // Frequenz jeder Note in Hertz
+    const int frequenzen[] = {262, 294, 330, 349, 392, 440, 494, 523};
 
     for (int i = 0; i < 8; i++) {
         if (namen[i] == note) {
-            spieleTon(toene[i], dauer);
+            tone(summerPin, frequenzen[i]);
+            delay(dauer);
+            noTone(summerPin);
         }
     }
 }
