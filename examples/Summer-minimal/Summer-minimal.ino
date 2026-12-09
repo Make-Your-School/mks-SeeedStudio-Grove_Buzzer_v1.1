@@ -1,5 +1,6 @@
 // minimal Beispiel um den Summer piepen zu lassen.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_Buzzer_v1.1
 
 // Pin, an dem der Summer angeschlossen ist
 const int summerPin = 6;

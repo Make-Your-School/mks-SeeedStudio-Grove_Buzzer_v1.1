@@ -1,5 +1,6 @@
 // Beispiel um mit dem Summer eine Melodie zu spielen.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_Buzzer_v1.1
 
 // This example code is in the public domain.
 // Quelle:

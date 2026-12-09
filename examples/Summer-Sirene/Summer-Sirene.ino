@@ -1,5 +1,6 @@
 // Beispiel um den Summer wie eine Sirene heulen zu lassen: der Ton wird langsam höher und wieder tiefer.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_Buzzer_v1.1
 
 // Pin, an dem der Summer angeschlossen ist. muss ein PWM Pin sein (~)
 const int summerPin = 6;
